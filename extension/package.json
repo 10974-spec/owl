@@ -1,0 +1,76 @@
+{
+  "name": "owl-collaboration",
+  "displayName": "OWL Collaboration",
+  "description": "Real-time VS Code collaboration tool",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:owl.startSession",
+    "onCommand:owl.joinSession"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "owl.startSession",
+        "title": "OWL: Start Collaboration Session",
+        "category": "OWL"
+      },
+      {
+        "command": "owl.joinSession",
+        "title": "OWL: Join Collaboration Session",
+        "category": "OWL"
+      },
+      {
+        "command": "owl.stopSession",
+        "title": "OWL: Stop Collaboration Session",
+        "category": "OWL"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "owl-session",
+          "name": "OWL Collaboration",
+          "when": "owl.sessionActive"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "OWL Collaboration",
+      "properties": {
+        "owl.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:3000",
+          "description": "OWL collaboration server URL"
+        },
+        "owl.autoRecord": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically record sessions"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.5.4",
+    "yjs": "^13.5.52",
+    "y-webrtc": "^10.2.5"
+  }
+}
